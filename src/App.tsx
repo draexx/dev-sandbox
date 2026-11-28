@@ -14,10 +14,18 @@ export function App() {
       <Sidebar activeTool={activeTool} onSelectTool={setActiveTool} />
       <main className="flex-1 overflow-y-auto p-5 sm:p-8">
         <div className="mx-auto max-w-5xl rounded border border-border bg-surface p-5 shadow-2xl sm:p-7">
-          {activeTool === 'json' && <JsonTool />}
-          {activeTool === 'jwt' && <JwtTool />}
-          {activeTool === 'base64' && <EncoderTool />}
-          {activeTool === 'hash' && <CryptoTool />}
+          <div hidden={activeTool !== 'json'}>
+            <JsonTool />
+          </div>
+          <div hidden={activeTool !== 'jwt'}>
+            <JwtTool />
+          </div>
+          <div hidden={activeTool !== 'base64'}>
+            <EncoderTool />
+          </div>
+          <div hidden={activeTool !== 'hash'}>
+            <CryptoTool />
+          </div>
         </div>
       </main>
     </div>

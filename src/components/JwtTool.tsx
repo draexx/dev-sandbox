@@ -103,7 +103,7 @@ export function JwtTool() {
                 <>
                   <CheckCircle2 className="h-4 w-4 text-status-ok" />
                   <span className="font-semibold text-status-ok">
-                    Token vigente — expira en {result.data.expiration.remainingSeconds}s
+                    Temporalmente vigente — expira en {result.data.expiration.remainingSeconds}s
                   </span>
                 </>
               )}
@@ -175,6 +175,11 @@ export function JwtTool() {
               </pre>
             </div>
           </div>
+
+          <p className="text-xs leading-relaxed text-status-wrn">
+            La vigencia temporal no valida la firma. Este inspector no comprueba autenticidad,
+            emisor ni audiencia.
+          </p>
 
           {/* Firma */}
           <div className="rounded border border-border bg-terminal p-4">

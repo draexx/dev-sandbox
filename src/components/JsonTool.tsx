@@ -22,26 +22,32 @@ const SAMPLE_JSON = `{
 export function JsonTool() {
   const [input, setInput] = useState(SAMPLE_JSON);
   const [result, setResult] = useState<ProcessResult<JsonOutput>>(() => formatJson(SAMPLE_JSON, 2));
+  const [analyzedInput, setAnalyzedInput] = useState(SAMPLE_JSON);
+  const isStale = input !== analyzedInput;
 
   function handleFormat(indent: number) {
     setResult(formatJson(input, indent));
+    setAnalyzedInput(input);
   }
 
   function handleMinify() {
     setResult(minifyJson(input));
+    setAnalyzedInput(input);
   }
 
   function handleClear() {
     setInput('');
     setResult({ ok: false, error: 'Sin contenido. Ingrese un payload JSON para iniciar el análisis.' });
+    setAnalyzedInput('');
   }
 
   function handleLoadSample() {
     setInput(SAMPLE_JSON);
     setResult(formatJson(SAMPLE_JSON, 2));
+    setAnalyzedInput(SAMPLE_JSON);
   }
 
-  const outputText = result.ok ? result.data.formatted : '';
+  const outputText = result.ok && !isStale ? result.data.formatted : '';
 
   return (
     <section className="flex flex-col gap-5">
@@ -129,7 +135,7 @@ export function JsonTool() {
               Resultado
             </span>
             <div className="flex items-center gap-2">
-              {result.ok && (
+              {result.ok && !isStale && (
                 <span className="rounded-sm bg-panel px-2 py-0.5 text-[11px] font-medium text-status-ok">
                   {result.data.rootType} · {result.data.byteLength} B
                 </span>
@@ -138,7 +144,14 @@ export function JsonTool() {
             </div>
           </div>
 
-          {result.ok ? (
+          {isStale ? (
+            <div
+              className="flex h-80 items-start rounded border border-status-wrn/40 bg-status-wrn/5 p-4 text-sm text-status-wrn"
+              role="status"
+            >
+              El contenido cambió. Selecciona Formatear o Minificar para actualizar el resultado.
+            </div>
+          ) : result.ok ? (
             <pre
               aria-label="JSON formateado"
               className="font-mono h-80 w-full overflow-auto rounded border border-border bg-terminal p-4 text-sm text-status-ok"
@@ -152,7 +165,7 @@ export function JsonTool() {
             >
               <div className="flex items-center gap-2 text-sm font-semibold text-status-err">
                 <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>Error de sintaxis detectado</span>
+                <span>{input.trim() ? 'Error de sintaxis detectado' : 'Contenido requerido'}</span>
               </div>
               <p className="font-mono mt-2 text-xs leading-relaxed text-status-err/80">
                 {result.error}

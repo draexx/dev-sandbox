@@ -18,6 +18,7 @@ export function CryptoTool() {
     let ignore = false;
 
     async function runHash() {
+      setResult(null);
       const computed = await computeAllHashes(input);
       if (!ignore) {
         setResult(computed);
@@ -109,6 +110,12 @@ export function CryptoTool() {
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-status-err" />
           <span className="text-status-err/90">{result.error}</span>
+        </div>
+      )}
+
+      {!result && (
+        <div className="rounded border border-border bg-panel p-4 text-sm text-muted" role="status">
+          Calculando SHA-256 y SHA-512…
         </div>
       )}
 

@@ -75,6 +75,7 @@ export function Sidebar({ activeTool, onSelectTool }: SidebarProps) {
               key={item.id}
               type="button"
               onClick={() => onSelectTool(item.id)}
+              aria-current={isActive ? 'page' : undefined}
               className={`flex min-w-max items-center gap-3 rounded px-3.5 py-2.5 text-left transition-colors duration-150 md:min-w-0 ${
                 isActive
                   ? 'bg-brand/10 text-brand ring-1 ring-brand/40'
@@ -96,6 +97,13 @@ export function Sidebar({ activeTool, onSelectTool }: SidebarProps) {
           );
         })}
       </nav>
+
+      <a
+        href="https://pedrocarranza.com"
+        className="mx-3 mb-3 inline-flex min-h-10 items-center justify-center rounded-sm border border-brand/30 px-3 text-xs font-medium text-brand transition hover:bg-brand/10 md:hidden"
+      >
+        Volver a pedrocarranza.com
+      </a>
 
       {/* Footer de atribución */}
       <div className="hidden border-t border-border px-5 py-3.5 md:block">

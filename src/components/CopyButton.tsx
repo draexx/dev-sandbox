@@ -7,21 +7,21 @@ interface CopyButtonProps {
 }
 
 export function CopyButton({ value, label = 'Copiar' }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 1800);
+    if (status === 'idle') return;
+    const timer = window.setTimeout(() => setStatus('idle'), 2200);
     return () => window.clearTimeout(timer);
-  }, [copied]);
+  }, [status]);
 
   async function handleCopy() {
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      setCopied(true);
+      setStatus('copied');
     } catch {
-      setCopied(false);
+      setStatus('error');
     }
   }
 
@@ -32,11 +32,15 @@ export function CopyButton({ value, label = 'Copiar' }: CopyButtonProps) {
       disabled={!value}
       className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-panel px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-brand/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
     >
-      {copied ? (
+      {status === 'copied' ? (
         <>
           <Check className="h-3.5 w-3.5 text-status-ok" />
-          <span className="text-status-ok">Copiado</span>
+          <span className="text-status-ok" aria-live="polite">Copiado</span>
         </>
+      ) : status === 'error' ? (
+        <span className="text-status-err" role="status">
+          No se pudo copiar
+        </span>
       ) : (
         <>
           <Copy className="h-3.5 w-3.5 text-muted" />
