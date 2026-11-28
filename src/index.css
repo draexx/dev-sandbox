@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Brand Design Tokens — Pedro Carranza / pedrocarranza.com
+   Aesthetic rule: Bordes definidos y geometría técnica.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Primary accent — azul tecnológico institucional */
+  --color-brand:      #3498db;
+  --color-brand-dim:  #2980b9;
+
+  /* Backgrounds */
+  --color-terminal:   #050c0f;   /* dark_terminal — más profundo */
+  --color-surface:    #0b1a21;   /* dark_main */
+  --color-panel:      #0d2130;   /* panel elevado sobre surface */
+  --color-border:     #1a3344;   /* separadores en modo oscuro */
+  --color-muted:      #6b8fa6;   /* texto secundario */
+
+  /* Status */
+  --color-status-ok:  #27ae60;
+  --color-status-err: #e74c3c;
+  --color-status-wrn: #f1c40f;
+
+  /* Typography */
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'Fira Code', ui-monospace, monospace;
+
+  /* Border radius — geometría técnica, bordes definidos */
+  --radius-sm:      0.125rem;  /* sharp — botones, badges */
+  --radius-DEFAULT: 0.25rem;   /* standard — cards, inputs */
+  --radius-md:      0.375rem;
+  --radius-lg:      0.5rem;    /* capping xl: sin bordes excesivos */
+  --radius-xl:      0.5rem;
+  --radius-2xl:     0.5rem;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-terminal);
+    color: #cbd5e1; /* slate-300 — texto base */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Fira Code para todo lo técnico */
+  code,
+  pre,
+  textarea.font-mono,
+  input.font-mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+
+  /* Scrollbar — estética terminal */
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-surface); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-brand-dim); }
+
+  ::selection {
+    background-color: rgba(52, 152, 219, 0.25);
+    color: #e2f3fd;
+  }
+}

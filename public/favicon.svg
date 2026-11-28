@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background: brand terminal -->
+  <rect width="100" height="100" fill="#050c0f"/>
+  <!-- Brand accent line -->
+  <rect y="93" width="100" height="7" fill="#3498db"/>
+  <!-- P — blanco -->
+  <rect x="9"  y="12" width="12" height="70" fill="#ffffff"/>
+  <rect x="9"  y="12" width="34" height="12" fill="#ffffff"/>
+  <rect x="9"  y="43" width="34" height="12" fill="#ffffff"/>
+  <rect x="31" y="12" width="12" height="43" fill="#ffffff"/>
+  <!-- C — azul institucional -->
+  <rect x="57" y="12" width="12" height="70" fill="#3498db"/>
+  <rect x="57" y="12" width="34" height="12" fill="#3498db"/>
+  <rect x="57" y="70" width="34" height="12" fill="#3498db"/>
+</svg>
