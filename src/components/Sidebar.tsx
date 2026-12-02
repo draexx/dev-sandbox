@@ -6,7 +6,6 @@ import {
   Hash,
   KeyRound,
   ShieldCheck,
-  Terminal,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ToolId } from '../types/devtools';
@@ -55,20 +54,27 @@ export function Sidebar({ activeTool, onSelectTool }: SidebarProps) {
     <aside className="flex w-full shrink-0 flex-col border-b border-border bg-surface md:w-72 md:border-r md:border-b-0">
       {/* Branding */}
       <div className="flex items-center justify-between border-b border-border px-5 py-4 md:block">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded bg-brand/10 text-brand ring-1 ring-brand/30">
-            <Terminal className="h-5 w-5" />
-          </div>
+        <a href="/" className="flex items-center gap-3" aria-label="DSB inicio">
+          <span className="flex h-11 w-14 items-center justify-center">
+            <img
+              src="/pc-monogram-white.svg"
+              alt=""
+              className="h-full w-full object-contain"
+            />
+          </span>
           <div>
             <h1
-              className="text-base font-bold tracking-widest text-white"
+              className="text-base font-black tracking-[0.1em] text-white"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
               DSB
             </h1>
             <p className="text-xs text-muted">DevSec Sandbox</p>
+            <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-brand/70">
+              Pedro Carranza · The Lab
+            </p>
           </div>
-        </div>
+        </a>
         <span className="inline-flex items-center gap-1.5 rounded-sm border border-status-ok/30 bg-status-ok/10 px-2.5 py-1 text-[11px] font-medium text-status-ok md:mt-3">
           <ShieldCheck className="h-3 w-3" />
           100% Client-Side
