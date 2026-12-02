@@ -1,4 +1,13 @@
-import { Binary, Braces, Hash, KeyRound, ShieldCheck, Terminal } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Binary,
+  Braces,
+  Code2,
+  Hash,
+  KeyRound,
+  ShieldCheck,
+  Terminal,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ToolId } from '../types/devtools';
 
@@ -98,26 +107,51 @@ export function Sidebar({ activeTool, onSelectTool }: SidebarProps) {
         })}
       </nav>
 
-      <a
-        href="https://pedrocarranza.com"
-        className="mx-3 mb-3 inline-flex min-h-10 items-center justify-center rounded-sm border border-brand/30 px-3 text-xs font-medium text-brand transition hover:bg-brand/10 md:hidden"
-      >
-        Volver a pedrocarranza.com
-      </a>
+      <div className="mx-3 mb-3 flex flex-col gap-2 md:hidden">
+        <a
+          href="https://pedrocarranza.com"
+          className="inline-flex min-h-10 items-center justify-center rounded-sm border border-brand/30 px-3 text-xs font-medium text-brand transition hover:bg-brand/10"
+        >
+          Volver a pedrocarranza.com
+        </a>
+        <a
+          href="https://github.com/draexx/dev-sandbox"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 text-[11px] text-muted transition hover:text-brand"
+        >
+          <Code2 className="h-3.5 w-3.5" />
+          Código abierto
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+      </div>
 
       {/* Footer de atribución */}
       <div className="hidden border-t border-border px-5 py-3.5 md:block">
         <p className="text-xs text-muted leading-relaxed">
           Sin backend · sin telemetría · sin transmisión de datos.
         </p>
-        <a
-          href="https://pedrocarranza.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-1.5 inline-block text-[11px] text-brand/60 transition hover:text-brand"
-        >
-          pedrocarranza.com
-        </a>
+        <p className="mt-1.5 text-[11px] font-medium text-white/55">
+          Pedro Carranza · The Lab
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a
+            href="https://pedrocarranza.com"
+            className="text-[11px] text-brand/60 transition hover:text-brand"
+          >
+            pedrocarranza.com
+          </a>
+          <a
+            href="https://github.com/draexx/dev-sandbox"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[11px] text-muted transition hover:text-brand"
+          >
+            <Code2 className="h-3 w-3" />
+            Código abierto
+            <ArrowUpRight className="h-2.5 w-2.5" />
+          </a>
+        </div>
       </div>
     </aside>
   );
